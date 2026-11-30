@@ -12,11 +12,17 @@ const showOrganizationsPage = async (req, res) => {
     res.render('organizations', { title, organizations });
 };
 
-const showOrganizationDetailsPage = async (req, res) => {
+const showOrganizationDetailsPage = async (req, res, next) => {
     const organizationId = req.params.id;
     const organizationDetails = await getOrganizationDetails(organizationId);
     const projects = await getProjectsByOrganizationId(organizationId);
     const title = 'Organization Details';
+
+	if (!organizationDetails) {
+		const err = new Error("Organization Not Found");
+		err.status = 404;
+		return next(err);
+	}
 
     res.render('organization', {title, organizationDetails, projects});
 };

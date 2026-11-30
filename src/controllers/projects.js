@@ -16,11 +16,17 @@ const showProjectsPage = async (req, res) => {
 	res.render("projects", { title, projects });
 };
 
-const showProjectDetailsPage = async (req, res) => {
+const showProjectDetailsPage = async (req, res, next) => {
 	const projectId = req.params.id;
 	const projectDetails = await getProjectDetails(projectId);
 	const projectCategories = await getCategoriesOfProject(projectId);
 	const title = "Project Details";
+
+	if (!projectDetails) {
+		const err = new Error("Project Not Found");
+		err.status = 404;
+		return next(err);
+	}
 
 	res.render("project", { title, projectDetails, projectCategories });
 };
