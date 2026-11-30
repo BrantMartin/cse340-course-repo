@@ -88,7 +88,6 @@ VALUES
     ('Arts & Culture'),
     ('Disaster Relief');
 
-
 -- ========================================
 -- Insert sample data: Service Projects
 -- ========================================
@@ -174,3 +173,38 @@ VALUES
         'UnityServe Warehouse, 45 Commerce Ave',
         '2027-01-30'
     );
+
+-- ========================================
+-- Insert sample data: Service Project Category
+-- ========================================
+INSERT INTO
+    service_project_category (service_project_id, category_id)
+VALUES
+    -- 1: Community Playground Build
+    (1, 1),
+    (1, 4),
+    -- 2: Bus Stop Shelter Restoration
+    (2, 4),
+    -- 3: Home Weatherization Day
+    (3, 1),
+    (3, 4),
+    -- 4: Urban Garden Planting Day
+    (4, 1),
+    (4, 5),
+    -- 5: Composting Workshop
+    (5, 1),
+    (5, 2),
+    -- 6: School Garden Mentorship
+    (6, 2),
+    (6, 5),
+    -- 7: Neighborhood Food Drive
+    (7, 4),
+    (7, 5),
+    -- 8: Shelter Pet Adoption Fair
+    (8, 6),
+    -- 9: Community Health Fair
+    (9, 3),
+    (9, 4),
+    -- 10: Storm Relief Supply Packing
+    (10, 4),
+    (10, 8);
