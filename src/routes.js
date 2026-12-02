@@ -23,6 +23,11 @@ import {
 	showCategoryDetailsPage,
 	showAssignCategoriesForm,
 	processAssignCategoriesForm,
+	categoryValidation,
+	showNewCategoryForm,
+	processNewCategoryForm,
+	showEditCategoryForm,
+	processEditCategoryForm
 } from "./controllers/categories.js";
 import { testErrorPage } from "./controllers/errors.js";
 
@@ -50,8 +55,6 @@ router.post(
 	processNewOrganizationForm,
 );
 // Route to handle the edit organization form submission
-router.post("/edit-organization/:id", processEditOrganizationForm);
-// Route to handle the edit organization form submission
 router.post(
 	"/edit-organization/:id",
 	organizationValidation,
@@ -62,5 +65,9 @@ router.post("/assign-categories/:projectId", processAssignCategoriesForm);
 router.get("/test-error", testErrorPage);
 router.get("/edit-project/:id", showEditProjectForm);
 router.post("/edit-project/:id", projectValidation, processEditProjectForm);
+router.get("/new-category", showNewCategoryForm);
+router.post("/new-category", categoryValidation, processNewCategoryForm);
+router.get("/edit-category/:id", showEditCategoryForm);
+router.post("/edit-category/:id", categoryValidation, processEditCategoryForm);
 
 export default router;

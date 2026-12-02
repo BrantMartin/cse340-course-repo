@@ -454,3 +454,8 @@ main form button[type="submit"] {
 		padding: 1.25rem 1rem;
 	}
 }
+
+main:has(> h2 ~ h2) > p {
+	grid-column: 1 / -1;
+	margin: 0;
+}
