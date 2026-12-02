@@ -81,10 +81,69 @@ const getProjectsOfCategory = async (categoryId) => {
 	return result.rows;
 };
 
+const createProject = async (title, description, location, date, organizationId) => {
+    const query = `
+      INSERT INTO public.service_project (title, description, location, project_date, organization_id)
+      VALUES ($1, $2, $3, $4, $5)
+      RETURNING service_project_id;
+    `;
+
+    const queryParams = [title, description, location, date, organizationId];
+    const result = await db.query(query, queryParams);
+
+    if (result.rows.length === 0) {
+        throw new Error('Failed to create project');
+    }
+
+    if (process.env.ENABLE_SQL_LOGGING === 'true') {
+        console.log('Created new project with ID:', result.rows[0].service_project_id);
+    }
+
+    return result.rows[0].service_project_id;
+}
+
+const updateProject = async (
+	projectId,
+	title,
+	description,
+	location,
+	date,
+	organizationId,
+) => {
+	const query = `
+    UPDATE public.service_project
+    SET title = $1, description = $2, location = $3, project_date = $4, organization_id = $5
+    WHERE service_project_id = $6
+    RETURNING service_project_id;
+  `;
+
+	const queryParams = [
+		title,
+		description,
+		location,
+		date,
+		organizationId,
+		projectId,
+	];
+	const result = await db.query(query, queryParams);
+
+	if (result.rows.length === 0) {
+		throw new Error("Project not found");
+	}
+
+	if (process.env.ENABLE_SQL_LOGGING === "true") {
+		console.log("Updated project with ID:", projectId);
+	}
+
+	return result.rows[0].service_project_id;
+};
+
 export {
 	getAllProjects,
 	getProjectsByOrganizationId,
 	getUpcomingProjects,
 	getProjectDetails,
-	getProjectsOfCategory
+	getProjectsOfCategory,
+  createProject,
+  updateProject,
 };

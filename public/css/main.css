@@ -14,8 +14,10 @@
 	--muted: #5f6f7e;
 	--border: #dde4ea;
 	--radius: 10px;
-	--shadow: 0 1px 3px rgba(18, 40, 61, 0.08), 0 4px 14px rgba(18, 40, 61, 0.06);
-	--shadow-hover: 0 2px 6px rgba(18, 40, 61, 0.1), 0 10px 24px rgba(18, 40, 61, 0.12);
+	--shadow:
+		0 1px 3px rgba(18, 40, 61, 0.08), 0 4px 14px rgba(18, 40, 61, 0.06);
+	--shadow-hover:
+		0 2px 6px rgba(18, 40, 61, 0.1), 0 10px 24px rgba(18, 40, 61, 0.12);
 	--max-width: 1040px;
 }
 
@@ -40,7 +42,14 @@ body {
 	flex-direction: column;
 	background-color: var(--bg);
 	color: var(--text);
-	font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	font-family:
+		system-ui,
+		-apple-system,
+		"Segoe UI",
+		Roboto,
+		"Helvetica Neue",
+		Arial,
+		sans-serif;
 	font-size: 1rem;
 	line-height: 1.65;
 }
@@ -95,7 +104,9 @@ nav a {
 	font-size: 0.95rem;
 	text-decoration: none;
 	border-radius: 6px;
-	transition: background-color 0.15s ease, color 0.15s ease;
+	transition:
+		background-color 0.15s ease,
+		color 0.15s ease;
 }
 
 nav a:hover,
@@ -168,7 +179,9 @@ main li {
 	border-radius: var(--radius);
 	box-shadow: var(--shadow);
 	padding: 1.5rem;
-	transition: box-shadow 0.2s ease, transform 0.2s ease;
+	transition:
+		box-shadow 0.2s ease,
+		transform 0.2s ease;
 }
 
 main li:hover {
@@ -222,7 +235,9 @@ main:has(> h2 ~ h2) > h2 {
 	border-left: 5px solid var(--accent);
 	border-radius: var(--radius);
 	font-size: 1.3rem;
-	transition: box-shadow 0.2s ease, transform 0.2s ease;
+	transition:
+		box-shadow 0.2s ease,
+		transform 0.2s ease;
 }
 
 main:has(> h2 ~ h2) > h2:hover {
@@ -275,5 +290,167 @@ footer p {
 	main li:hover,
 	main:has(> h2 ~ h2) > h2:hover {
 		transform: none;
+	}
+}
+
+/* Flash message styles */
+.alert {
+	padding: 15px;
+	margin-bottom: 20px;
+	border: 1px solid transparent;
+	border-radius: 4px;
+}
+.alert.success {
+	color: #155724;
+	background-color: #d4edda;
+	border-color: #c3e6cb;
+}
+.alert.error {
+	color: #721c24;
+	background-color: #f8d7da;
+	border-color: #f5c6cb;
+}
+.alert.warning {
+	color: #856404;
+	background-color: #fff3cd;
+	border-color: #ffeeba;
+}
+.alert.info {
+	color: #0c5460;
+	background-color: #d1ecf1;
+	border-color: #bee5eb;
+}
+
+/* ==========================================================================
+   Forms
+   ========================================================================== */
+
+main form {
+	max-width: 640px;
+	margin: 1.5rem 0 0;
+	padding: 1.75rem;
+	background-color: var(--bg);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+}
+
+.form-group {
+	margin-bottom: 1.25rem;
+}
+
+.form-group label {
+	display: block;
+	margin-bottom: 0.4rem;
+	font-weight: 600;
+	color: var(--navy);
+}
+
+main input[type="text"],
+main input[type="email"],
+main input[type="date"],
+main textarea,
+main select {
+	display: block;
+	width: 100%;
+	padding: 0.65rem 0.8rem;
+	font: inherit;
+	color: var(--text);
+	background-color: var(--surface);
+	border: 1px solid #b9c6d2;
+	border-radius: 6px;
+	transition:
+		border-color 0.15s ease,
+		box-shadow 0.15s ease;
+}
+
+main textarea {
+	min-height: 140px;
+	resize: vertical;
+}
+
+main input:focus,
+main textarea:focus,
+main select:focus {
+	outline: none;
+	border-color: var(--accent);
+	box-shadow: 0 0 0 3px rgba(42, 127, 186, 0.25);
+}
+
+/* Checkbox rows (Assign Categories page) */
+.form-group label:has(input[type="checkbox"]) {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	margin-bottom: 0;
+	padding: 0.65rem 0.9rem;
+	font-weight: 500;
+	color: var(--text);
+	background-color: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: 6px;
+	cursor: pointer;
+}
+
+.form-group label:has(input[type="checkbox"]):hover {
+	border-color: var(--accent);
+}
+
+main input[type="checkbox"] {
+	width: 1.15rem;
+	height: 1.15rem;
+	accent-color: var(--accent);
+}
+
+/* ==========================================================================
+   Buttons (submit buttons and links to form pages)
+   ========================================================================== */
+
+main button[type="submit"],
+main a[href^="/new-"],
+main a[href^="/edit-"],
+main a[href^="/assign-"] {
+	display: inline-block;
+	padding: 0.65rem 1.25rem;
+	font: inherit;
+	font-size: 0.95rem;
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+	color: #fff;
+	background-color: var(--accent);
+	border: 2px solid var(--accent);
+	border-radius: 6px;
+	cursor: pointer;
+	transition:
+		background-color 0.15s ease,
+		border-color 0.15s ease,
+		color 0.15s ease;
+}
+
+main button[type="submit"]:hover,
+main a[href^="/new-"]:hover,
+main a[href^="/edit-"]:hover,
+main a[href^="/assign-"]:hover {
+	background-color: var(--accent-dark);
+	border-color: var(--accent-dark);
+	color: #fff;
+}
+
+/* Edit links are secondary: outlined and a bit smaller */
+main a[href^="/edit-"],
+main a[href^="/assign-"] {
+	padding: 0.45rem 1rem;
+	font-size: 0.9rem;
+	color: var(--accent-dark);
+	background-color: transparent;
+}
+
+main form button[type="submit"] {
+	margin-top: 0.5rem;
+}
+
+@media (max-width: 640px) {
+	main form {
+		padding: 1.25rem 1rem;
 	}
 }

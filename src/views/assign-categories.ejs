@@ -1,0 +1,24 @@
+<%- include('partials/header') %>
+<main>
+  <h1><%= title %></h1>
+  <h2><%= projectDetails.title %></h2>
+
+  <form action="/assign-categories/<%= projectDetails.service_project_id %>" method="POST">
+    <% categories.forEach(category => { %>
+    <div class="form-group">
+      <label>
+        <input
+          type="checkbox"
+          name="categoryIds"
+          value="<%= category.category_id %>"
+          <%= assignedCategories.some(c => c.category_id === category.category_id) ? 'checked' : '' %>
+        />
+        <%= category.name %>
+      </label>
+    </div>
+    <% }); %>
+
+    <button type="submit">Update Categories</button>
+  </form>
+</main>
+<%- include('partials/footer') %>
