@@ -6,6 +6,10 @@ DROP TABLE IF EXISTS category CASCADE;
 
 DROP TABLE IF EXISTS service_project_category CASCADE;
 
+DROP TABLE IF EXISTS roles CASCADE;
+
+DROP TABLE IF EXISTS users CASCADE;
+
 -- ========================================
 -- Organization Table
 -- ========================================
@@ -46,6 +50,27 @@ CREATE TABLE service_project_category (
     PRIMARY KEY (service_project_id, category_id),
     FOREIGN KEY (service_project_id) REFERENCES service_project (service_project_id) ON DELETE CASCADE,
     FOREIGN KEY (category_id) REFERENCES category (category_id) ON DELETE CASCADE
+);
+
+-- ========================================
+-- Roles Table
+-- ========================================
+CREATE TABLE roles (
+    role_id SERIAL PRIMARY KEY,
+    role_name VARCHAR(50) UNIQUE NOT NULL,
+    role_description TEXT
+);
+
+-- ========================================
+-- Users Table
+-- ========================================
+CREATE TABLE users (
+    user_id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    role_id INTEGER REFERENCES roles(role_id),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 -- ========================================
@@ -208,3 +233,14 @@ VALUES
     -- 10: Storm Relief Supply Packing
     (10, 4),
     (10, 8);
+
+
+-- ========================================
+-- Role Insert
+-- ========================================
+INSERT INTO roles (role_name, role_description) VALUES 
+    ('user', 'Standard user with basic access'),
+    ('admin', 'Administrator with full system access');
+
+-- Verify the data was inserted
+SELECT * FROM roles;

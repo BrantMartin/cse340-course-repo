@@ -3,7 +3,9 @@
   <h1><%= title %></h1>
 
   <h2>Category: <%= categoryDetails.name %></h2>
+  <% if (user && user.role_name === 'admin') { %>
   <p><a href="/edit-category/<%= categoryDetails.category_id %>">Edit Category</a></p>
+  <% } %>
   <h3>Service Projects</h3>
   <ul>
     <% projects.forEach(project => { %>
