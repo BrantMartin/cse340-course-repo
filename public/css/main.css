@@ -459,3 +459,52 @@ main:has(> h2 ~ h2) > p {
 	grid-column: 1 / -1;
 	margin: 0;
 }
+
+/* ---------- Tables (users page) ---------- */
+
+table {
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
+	margin: 1.5rem 0;
+	background-color: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow);
+	overflow: hidden;
+}
+
+th,
+td {
+	padding: 0.75rem 1rem;
+	text-align: left;
+}
+
+thead th {
+	background-color: var(--navy);
+	color: #fff;
+	font-size: 0.9rem;
+	font-weight: 600;
+	letter-spacing: 0.03em;
+	text-transform: uppercase;
+}
+
+tbody td {
+	border-top: 1px solid var(--border);
+}
+
+tbody tr:nth-child(even) {
+	background-color: var(--bg);
+}
+
+tbody tr:hover {
+	background-color: #dbe8f2;
+}
+
+/* Keep the table usable on narrow screens */
+@media (max-width: 600px) {
+	table {
+		display: block;
+		overflow-x: auto;
+	}
+}

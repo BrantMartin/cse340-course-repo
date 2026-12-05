@@ -1,6 +1,6 @@
 import bcrypt from "bcrypt";
 import { createUser } from "../models/users.js";
-import { authenticateUser } from "../models/users.js";
+import { authenticateUser, getAllUsers } from "../models/users.js";
 
 const showUserRegistrationForm = (req, res) => {
 	res.render("register", { title: "Register" });
@@ -92,8 +92,13 @@ const requireRole = (role) => {
             return next();
         }
         req.flash('error', 'You do not have permission to access that page.');
-        res.redirect('/');
+        res.redirect('/dashboard');
     };
+};
+
+const showUsersPage = async (req, res) => {
+    const users = await getAllUsers();
+    res.render('users', { title: 'Registered Users', users });
 };
 
 export {
@@ -104,5 +109,6 @@ export {
 	processLogout,
 	requireLogin,
 	showDashboard,
-	requireRole
+	requireRole,
+	showUsersPage
 };
