@@ -21,5 +21,20 @@
   <% if (user && user.role_name === 'admin') { %>
   <p><a href="/edit-project/<%= projectDetails.service_project_id %>">Edit Project</a></p>
   <% } %>
+  <% if (user) { %>
+  <h3>Volunteer</h3>
+  <% if (isVolunteering) { %>
+  <p>You are volunteering for this project.</p>
+  <form class="inline-form" method="POST" action="/project/<%= projectDetails.service_project_id %>/unvolunteer">
+    <input type="hidden" name="returnTo" value="project">
+    <button type="submit">Remove Me as a Volunteer</button>
+  </form>
+  <% } else { %>
+  <form class="inline-form" method="POST" action="/project/<%= projectDetails.service_project_id %>/volunteer">
+    <input type="hidden" name="returnTo" value="project">
+    <button type="submit">Volunteer for This Project</button>
+  </form>
+  <% } %>
+  <% } %>
 </main>
 <%- include('partials/footer') %>

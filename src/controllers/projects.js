@@ -9,6 +9,7 @@ import {
 import { getCategoriesOfProject } from "../models/categories.js";
 import { getAllOrganizations } from "../models/organizations.js";
 import { body, validationResult } from "express-validator";
+import { isUserVolunteering } from "../models/volunteers.js";
 
 const NUMBER_OF_PROJECTS = 5;
 
@@ -62,8 +63,20 @@ const showProjectDetailsPage = async (req, res, next) => {
 		err.status = 404;
 		return next(err);
 	}
+	let isVolunteering = false;
+	if (req.session.user) {
+		isVolunteering = await isUserVolunteering(
+			req.session.user.user_id,
+			projectId,
+		);
+	}
 
-	res.render("project", { title, projectDetails, projectCategories });
+	res.render("project", {
+		title,
+		projectDetails,
+		projectCategories,
+		isVolunteering,
+	});
 };
 
 const showNewProjectForm = async (req, res) => {
@@ -175,5 +188,5 @@ export {
 	processNewProjectForm,
 	projectValidation,
 	showEditProjectForm,
-	processEditProjectForm
+	processEditProjectForm,
 };

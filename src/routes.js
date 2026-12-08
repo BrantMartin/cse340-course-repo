@@ -31,6 +31,10 @@ import {
 } from "./controllers/categories.js";
 import { testErrorPage } from "./controllers/errors.js";
 import {
+	processVolunteerSignup,
+	processVolunteerRemoval,
+} from "./controllers/volunteers.js";
+import {
 	showUserRegistrationForm,
 	processUserRegistrationForm,
 	showLoginForm,
@@ -39,7 +43,7 @@ import {
 	requireLogin,
 	showDashboard,
 	requireRole,
-	showUsersPage
+	showUsersPage,
 } from "./controllers/users.js";
 
 const router = express.Router();
@@ -60,7 +64,11 @@ router.get(
 );
 // Route for new project page
 router.get("/new-project", requireRole("admin"), showNewProjectForm);
-router.get("/assign-categories/:projectId", requireRole("admin"), showAssignCategoriesForm);
+router.get(
+	"/assign-categories/:projectId",
+	requireRole("admin"),
+	showAssignCategoriesForm,
+);
 // Route to handle new project form submission
 router.post(
 	"/new-project",
@@ -82,16 +90,35 @@ router.post(
 	organizationValidation,
 	processEditOrganizationForm,
 );
-router.post("/assign-categories/:projectId", requireRole("admin"), processAssignCategoriesForm);
+router.post(
+	"/assign-categories/:projectId",
+	requireRole("admin"),
+	processAssignCategoriesForm,
+);
 // error-handling routes
 router.get("/test-error", testErrorPage);
 // form routes
-router.get("/edit-project/:id", requireRole('admin'), showEditProjectForm);
-router.post("/edit-project/:id", requireRole('admin'), projectValidation, processEditProjectForm);
-router.get("/new-category", requireRole('admin'), showNewCategoryForm);
-router.post("/new-category", requireRole('admin'), categoryValidation, processNewCategoryForm);
-router.get("/edit-category/:id", requireRole('admin'), showEditCategoryForm);
-router.post("/edit-category/:id", requireRole('admin'), categoryValidation, processEditCategoryForm);
+router.get("/edit-project/:id", requireRole("admin"), showEditProjectForm);
+router.post(
+	"/edit-project/:id",
+	requireRole("admin"),
+	projectValidation,
+	processEditProjectForm,
+);
+router.get("/new-category", requireRole("admin"), showNewCategoryForm);
+router.post(
+	"/new-category",
+	requireRole("admin"),
+	categoryValidation,
+	processNewCategoryForm,
+);
+router.get("/edit-category/:id", requireRole("admin"), showEditCategoryForm);
+router.post(
+	"/edit-category/:id",
+	requireRole("admin"),
+	categoryValidation,
+	processEditCategoryForm,
+);
 // User registration routes
 router.get("/register", showUserRegistrationForm);
 router.post("/register", processUserRegistrationForm);
@@ -101,6 +128,8 @@ router.post("/login", processLoginForm);
 router.get("/logout", processLogout);
 // Protected dashboard route
 router.get("/dashboard", requireLogin, showDashboard);
-router.get('/users', requireRole('admin'), showUsersPage);
+router.get("/users", requireRole("admin"), showUsersPage);
+router.post("/project/:id/volunteer", requireLogin, processVolunteerSignup);
+router.post("/project/:id/unvolunteer", requireLogin, processVolunteerRemoval);
 
 export default router;

@@ -508,3 +508,18 @@ tbody tr:hover {
 		overflow-x: auto;
 	}
 }
+
+main form.inline-form {
+	max-width: none;
+	margin: 0;
+	padding: 0;
+	background-color: transparent;
+	border: none;
+	border-radius: 0;
+}
+
+main form.inline-form button[type="submit"] {
+	margin-top: 0;
+	padding: 0.45rem 1rem;
+	font-size: 0.9rem;
+}

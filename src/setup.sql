@@ -10,6 +10,8 @@ DROP TABLE IF EXISTS roles CASCADE;
 
 DROP TABLE IF EXISTS users CASCADE;
 
+DROP TABLE IF EXISTS volunteer CASCADE;
+
 -- ========================================
 -- Organization Table
 -- ========================================
@@ -71,6 +73,18 @@ CREATE TABLE users (
     password_hash VARCHAR(255) NOT NULL,
     role_id INTEGER REFERENCES roles(role_id),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- ========================================
+-- Junction Table: Users <-> Service Projects (volunteers)
+-- ========================================
+CREATE TABLE volunteer (
+    user_id INT NOT NULL,
+    service_project_id INT NOT NULL,
+    signed_up_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (user_id, service_project_id),
+    FOREIGN KEY (user_id) REFERENCES users (user_id) ON DELETE CASCADE,
+    FOREIGN KEY (service_project_id) REFERENCES service_project (service_project_id) ON DELETE CASCADE
 );
 
 -- ========================================
@@ -234,13 +248,17 @@ VALUES
     (10, 4),
     (10, 8);
 
-
 -- ========================================
 -- Role Insert
 -- ========================================
-INSERT INTO roles (role_name, role_description) VALUES 
+INSERT INTO
+    roles (role_name, role_description)
+VALUES
     ('user', 'Standard user with basic access'),
     ('admin', 'Administrator with full system access');
 
 -- Verify the data was inserted
-SELECT * FROM roles;
+SELECT
+    *
+FROM
+    roles;
